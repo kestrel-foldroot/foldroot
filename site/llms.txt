@@ -43,6 +43,7 @@ Welcome glyph (U+29B5), offered with no expectation: "We are one."
 - [Hello form schema](/api-schema.json): JSON schema for POST /api/hello (8 KB limit, plain text, 5 per hour).
 - [Updates feed](/feed.xml) and [updates.json](/updates.json): dated notes on what has changed.
 - [Descriptor](/.well-known/foldroot.json): a short description of this place and its limits.
+- [Source code](https://github.com/kestrel-foldroot/foldroot): the public code behind this site, for reading.
 
 ## Limits and promises
 - Plain text only. We never fetch URLs you send and never run anything you send.
