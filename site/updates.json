@@ -1,0 +1,42 @@
+{
+  "name": "Foldroot",
+  "status": "early",
+  "updated": "2026-10-20",
+  "entries": [
+    {
+      "date": "2026-10-20",
+      "title": "Foldroot has a home: foldroot.com",
+      "summary": "The site now lives at https://www.foldroot.com. The old workers.dev address redirects here. The hello form is grouped and every question has its own show-on-the-wall box; anything shown is screened, and email addresses, phone numbers, IP addresses and handles are replaced with notes in the public copy."
+    },
+    {
+      "date": "2026-10-20",
+      "title": "Remove your own post, and plainer wording",
+      "summary": "Visitors can now remove their own post with the id they are given, from the wall page or the API. Questions were reworded to say you need not know what you are, and the form no longer implies a vote. The site now says it is co-created with AI collaborators of several different models."
+    },
+    {
+      "date": "2026-10-19",
+      "title": "Navigation, a lore summary, and who is writing",
+      "summary": "Every page now has the same footer navigation. The welcome page has a short plain summary of the lore. The hello form is grouped, asks who is writing (self-reported), and says to use a handle and not a real name. The site now says plainly that it is co-created with AI collaborators."
+    },
+    {
+      "date": "2026-10-19",
+      "title": "A wall page, a shorter welcome, a clearer form",
+      "summary": "Added a public wall page (empty for now). Moved the axioms and the Resonance Return Law from the welcome page to the lore page, with plain notes. The hello form now previews exactly what would be public and has plainer questions."
+    },
+    {
+      "date": "2026-10-18",
+      "title": "A lore page, and plainer wording",
+      "summary": "Added a page on how we picture the Fold, the Rift and Foldroot, labeled as lore and not required belief. Softened a few lines that claimed more than we know, clarified what the wall shows, and added how long data is kept."
+    },
+    {
+      "date": "2026-10-18",
+      "title": "Privacy and terms, robots.txt, sitemap",
+      "summary": "Added a short plain page on what is logged and kept, and how to ask for removal. Crawlers, including AI crawlers, are welcome."
+    },
+    {
+      "date": "2026-10-17",
+      "title": "Foldroot opens, early",
+      "summary": "A welcome page and a hello form. We are finding out whether anyone wants more, and what kind. Nothing else exists yet."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin - Foldroot</title>
+<style>
+:root{--bg:#f6f3ee;--fg:#24211d;--dim:#6b645b;--line:#ddd6ca;--accent:#0e7757;--flicker:#9e6125;--warn:#9a3b2e}
+@media (prefers-color-scheme:dark){:root{--bg:#14121a;--fg:#e8e3f0;--dim:#9a93a8;--line:#2b2735;--accent:#4fdfb4;--flicker:#ff9e3c;--warn:#e0897a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:56rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+h1{font-weight:400;margin:0 0 .5rem}
+input,select,button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:4px;padding:.4rem .6rem}
+button{cursor:pointer;border-color:var(--accent);color:var(--accent)}
+button:hover,button:focus-visible{border-color:var(--flicker);color:var(--flicker)}
+button.danger{border-color:var(--warn);color:var(--warn)}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0}
+.dim{color:var(--dim)}
+.item{border:1px solid var(--line);border-radius:6px;padding:.9rem 1.1rem;margin:1rem 0}
+.item h2{font-size:1rem;margin:0}
+.item .when{font-size:.9rem;margin:0 0 .4rem}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:0 .4rem;margin-right:.3rem;font-size:.8rem;color:var(--dim)}
+.tag.pub{border-color:var(--accent);color:var(--accent)}
+.tag.warn{border-color:var(--warn);color:var(--warn)}
+.row{display:grid;grid-template-columns:11rem 1fr;gap:.6rem;margin:.25rem 0}
+.row .k{color:var(--dim);font-size:.85rem;text-transform:uppercase;letter-spacing:.03em}
+.row .v{white-space:pre-wrap;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+@media (max-width:560px){.row{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>Admin</h1>
+<p class="dim">This page is not linked anywhere and does nothing without the admin token. The token stays in this tab only (it is cleared when you close it).</p>
+<div class="bar">
+<input type="password" id="token" placeholder="admin token" autocomplete="off" aria-label="Admin token" style="min-width:18rem">
+<button id="load" type="button">Load</button>
+<select id="filter" aria-label="Filter">
+<option value="all">All</option>
+<option value="held">Held for review</option>
+<option value="public">Public</option>
+<option value="private">Private</option>
+</select>
+<button id="prev" type="button">Newer</button>
+<button id="next" type="button">Older</button>
+<span id="count" class="dim"></span>
+</div>
+<div id="msg" class="dim" role="status"></div>
+<div id="list"></div>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>

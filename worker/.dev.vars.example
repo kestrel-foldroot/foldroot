@@ -1,0 +1,3 @@
+# For local tests only. Copy to .dev.vars. These are test values, never use them for a real deployment.
+ADMIN_TOKEN=dev-only-admin-token-0123456789
+SALT=dev-only-salt

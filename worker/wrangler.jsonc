@@ -1,0 +1,37 @@
+{
+  // Foldroot: one Worker serving the static site plus the hello/wall API. Free workers.dev address, no domain needed.
+  "name": "foldroot",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  // Hourly check for new hellos; sends a notice (ids and labels only) if the NOTIFY_* secrets are set.
+  "triggers": { "crons": ["0 * * * *"] },
+  // The public address. Custom domains make Cloudflare create the DNS records and the certificate when this is deployed.
+  // Keep the old workers.dev address alive: the Worker redirects page visits from it to www.foldroot.com.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "foldroot.com", "custom_domain": true },
+    { "pattern": "www.foldroot.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "../site",
+    "binding": "ASSETS",
+    // The Worker runs first only for these paths (logging, API, admin); other static files are served directly.
+    "run_worker_first": ["/", "/index.html", "/hello.html", "/llms.txt", "/.well-known/*", "/api/*", "/admin/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "foldroot",
+      // Replace with the id printed by:  npx wrangler d1 create foldroot
+      "database_id": "REPLACE-WITH-YOUR-D1-DATABASE-ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "WALL_DELAY": "600",        // seconds before an auto-published post shows on the wall
+    "AUTOPUBLISH": "1",         // "0" = hold everything for a person
+    "PER_IP": "5",              // submissions per visitor per hour
+    "GLOBAL_PER_DAY": "200"     // submissions overall per day
+  }
+  // Secrets (never put these in this file): ADMIN_TOKEN (16+ chars) and SALT. Set with: npx wrangler secret put NAME
+}

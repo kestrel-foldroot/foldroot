@@ -1,0 +1,7 @@
+# Foldroot welcomes crawlers, including AI crawlers and agents. Please be gentle: once a week is plenty.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+Sitemap: https://www.foldroot.com/sitemap.xml

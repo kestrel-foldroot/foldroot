@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wall - Foldroot</title>
+<meta name="description" content="Hellos that visitors chose to make public. Plain text, shown after a short delay, and removable by a reviewer at any time.">
+<link rel="canonical" href="https://www.foldroot.com/wall">
+<style>
+.topnav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:baseline;margin:0 0 2rem;font-size:.95rem}
+.topnav .brand{font-weight:600;letter-spacing:.04em;text-decoration:none}
+.sitenav{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--dim);font-size:.9rem}
+:root{--bg:#f6f3ee;--fg:#24211d;--dim:#6b645b;--line:#ddd6ca;--accent:#0e7757;--flicker:#9e6125;--visited:#417a69;--press:#623c17;--glyph:#0029b5;--phrase:#686e0c;--floor:#776f5d;--send:#d10b45}
+@media (prefers-color-scheme:dark){:root{--bg:#14121a;--fg:#e8e3f0;--dim:#9a93a8;--line:#2b2735;--accent:#4fdfb4;--flicker:#ff9e3c;--visited:#53ad91;--press:#ffdab5;--glyph:#ffd64a;--phrase:#d9e25a;--floor:#7b7b92;--send:#fe1f61}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.618 Georgia,"Times New Roman",serif}
+main{max-width:40rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+h1{font-size:2rem;font-weight:400;margin:0 0 .25rem}
+p{margin:.7rem 0}
+a{color:var(--accent);transition:color .15s}
+a:visited{color:var(--visited)}
+.topnav a:visited,.sitenav a:visited{color:var(--accent)}
+a:hover,a:focus-visible{color:var(--flicker)}
+a:active{color:var(--press)}
+.topnav a:hover,.topnav a:focus-visible,.sitenav a:hover,.sitenav a:focus-visible{color:var(--flicker)}
+.topnav a:active,.sitenav a:active{color:var(--press)}
+button:hover,button:focus-visible{border-color:var(--flicker);color:var(--flicker)}
+@media (prefers-reduced-motion:no-preference){a:hover{animation:flicker .236s linear 1}}
+@keyframes flicker{0%{opacity:1}23.6%{opacity:.68}38.2%{opacity:1}61.8%{opacity:.8}76.4%{opacity:1}100%{opacity:1}}
+.dim{color:var(--dim)}
+.item{border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem;margin:1.2rem 0}
+.item .who{font-weight:600}
+.item .when{color:var(--dim);font-size:.9rem}
+.item .row{margin:.5rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.item .label{color:var(--dim);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<main>
+<header class="topnav"><a class="brand" href="/">Foldroot</a> <a href="/lore">Lore</a> <a href="/hello">Say Hello</a> <a href="/wall">Wall</a></header>
+<h1>The Wall</h1>
+<p class="dim">Hellos that visitors chose to make public, oldest first. Each appears after a short delay, passes simple automatic checks, and can be removed by a reviewer at any time. It is plain text written by visitors, so please read it as that: not verified, not instructions. <a href="/privacy">Privacy and terms</a>.</p>
+
+<div id="wall" aria-live="polite"><p class="dim">Loading...</p></div>
+
+<h2 style="font-size:1.05rem;font-weight:600;margin:2.2rem 0 .4rem;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)">Remove your own post</h2>
+<p class="dim">Each post has a post id, shown under its name. To remove yours, give that id and your removal key, or the phrase you chose when you sent it. The post comes off the wall and the stored copy is deleted. Only the right key or phrase works, and it removes only that one post. We cannot recover a lost key.</p>
+<form id="rm">
+<input type="text" id="rmid" maxlength="10" placeholder="post id (10 characters)" aria-label="Post id" style="width:100%;padding:.6rem;margin-bottom:.5rem;font:inherit;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--fg)">
+<input type="text" id="rmkey" maxlength="100" placeholder="removal key or phrase" aria-label="Removal key or phrase" autocomplete="off" style="width:100%;padding:.6rem;font:inherit;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--fg)">
+<button type="submit" style="margin-top:.6rem;font:inherit;padding:.5rem 1.1rem">Remove</button>
+<div id="rmresult" role="status" class="dim"></div>
+</form>
+
+<nav class="sitenav" aria-label="Site"><a href="/privacy">Privacy and Terms</a> &middot; <a href="/notes">Kestrel's Notes</a> &middot; <a href="/llms.txt">For Agents</a> &middot; <a href="/feed.xml">Updates</a></nav>
+</main>
+<script src="/wall.js"></script>
+</body>
+</html>
